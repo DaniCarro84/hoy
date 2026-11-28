@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C0603A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hoy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Panel del día</title>
+<style>
+  :root{
+    --bg:#FAF6F1;
+    --ink:#1F1A17;
+    --ink-soft:#5C534C;
+    --ink-faint:#8C837B;
+    --card:#FFFFFF;
+    --line:#E7DFD6;
+    --green:#2E7D32;
+    --green-soft:#E4EFE3;
+    --amber-bg:#FFF3D4;
+    --amber-line:#E0BC5C;
+    --amber-ink:#6B4E12;
+    --terra:#C0603A;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(31,26,23,.05), 0 6px 18px rgba(31,26,23,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 48px;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+  h1,h2,h3{margin:0;color:var(--ink);font-weight:650;letter-spacing:-.01em;}
+  button{font:inherit;color:inherit;cursor:pointer;}
+  a{color:var(--terra);}
+
+  /* ---------- cabecera ---------- */
+  header{padding:26px 0 8px;}
+  .fecha{font-size:.95rem;color:var(--ink-soft);font-weight:600;letter-spacing:.01em;}
+  .racha{margin-top:6px;font-size:.92rem;color:var(--terra);font-weight:600;}
+  .racha[hidden]{display:none;}
+  .mensaje{
+    margin:14px 0 0;
+    font-style:italic;
+    font-size:1.06rem;
+    color:var(--ink);
+    border-left:3px solid var(--terra);
+    padding-left:12px;
+  }
+  .aviso{
+    margin:14px 0 0;
+    background:var(--amber-bg);
+    border:1px solid var(--amber-line);
+    color:var(--amber-ink);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:.92rem;
+    font-weight:600;
+  }
+
+  /* ---------- secciones ---------- */
+  section{margin-top:26px;}
+  .seccion-titulo{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.09em;
+    color:var(--ink-faint);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  /* ---------- agenda ---------- */
+  .agenda{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:2px 2px 8px;
+    scrollbar-width:none;
+  }
+  .agenda::-webkit-scrollbar{display:none;}
+  .ev{
+    flex:0 0 auto;
+    min-width:132px;
+    max-width:220px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:9px 12px;
+    box-shadow:0 1px 2px rgba(31,26,23,.04);
+  }
+  .ev .h{font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;}
+  .ev .t{font-size:.86rem;color:var(--ink-soft);margin-top:2px;}
+  .ev.pasada{opacity:.42;}
+  .ev.actual{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra) inset, var(--shadow);}
+  .ev.actual .h{color:var(--terra);}
+  .agenda.vacia{color:var(--ink-faint);font-size:.9rem;}
+
+  /* ---------- tarjeta ahora ---------- */
+  .ahora{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 18px 18px;
+    position:relative;
+    overflow:visible;
+  }
+  .marca{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:750;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:#fff;
+    border-radius:999px;
+    padding:4px 11px;
+    margin-bottom:12px;
+  }
+  .m-MF3{background:#1F3A5F;}
+  .m-TERRACOTTA{background:#C0603A;}
+  .m-LIVING{background:#6B8F71;}
+  .m-GREENPATH{background:#3B7D3A;}
+  .m-DINDON{background:#8A5A44;}
+  .m-EV{background:#5A4E8A;}
+  .m-OTRO{background:#777;}
+  .titulo-tarea{font-size:1.32rem;line-height:1.28;font-weight:680;}
+  .meta-line{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 14px;
+    margin-top:8px;
+    font-size:.88rem;
+    color:var(--ink-soft);
+  }
+  .meta-line .min{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-weight:650;color:var(--ink);}
+  .detalle{margin-top:9px;font-size:.92rem;color:var(--ink-soft);}
+  .detalle .ico{margin-right:5px;}
+
+  .ayudas{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+  .ayuda{background:#FAF6F1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;}
+  .nota{white-space:pre-wrap;font-size:.93rem;color:var(--ink);}
+  .recuadro{
+    white-space:pre-wrap;
+    font-size:.93rem;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--terra);
+    border-radius:8px;
+    padding:10px 11px;
+  }
+  .ayuda-fila{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+  .ayuda-fila .recuadro{flex:1 1 220px;min-width:0;}
+  .btn-enlace{
+    min-height:48px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:0 16px;
+    font-weight:620;
+    font-size:.94rem;
+    text-decoration:none;
+  }
+  .btn-enlace:active{opacity:.85;}
+  .btn-copiar{
+    min-height:48px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:0 15px;
+    font-weight:620;
+    font-size:.9rem;
+    color:var(--ink);
+    flex:0 0 auto;
+  }
+  .btn-copiar.ok{background:var(--green-soft);border-color:#B7D2B5;color:var(--green);}
+
+  .acciones{display:flex;gap:10px;margin-top:18px;}
+  .btn{
+    min-height:48px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--card);
+    font-weight:650;
+    font-size:.94rem;
+    padding:0 14px;
+  }
+  .btn:active{opacity:.85;}
+  .btn-hecho{
+    flex:2 1 auto;
+    background:var(--green);
+    border-color:var(--green);
+    color:#fff;
+    font-size:1.02rem;
+    font-weight:700;
+  }
+  .btn-menor{flex:1 1 auto;font-size:.86rem;color:var(--ink-soft);}
+
+  /* ---------- barra del día ---------- */
+  .barra-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  .barra-txt{font-weight:650;font-size:.95rem;}
+  .barra-min{font-size:.86rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .barra{display:flex;gap:3px;height:16px;border-radius:8px;overflow:hidden;}
+  .seg{background:#E4D8C9;border-radius:3px;flex:1 1 0;min-width:4px;}
+  .seg.prep{background:#CDB99E;}
+  .seg.lleno{background:var(--green);}
+  .seg.lleno.prep{background:#CDB99E;}
+  .preparado-lista{margin:12px 0 0;padding-left:18px;font-size:.87rem;color:var(--ink-soft);}
+  .preparado-lista li{margin-bottom:3px;}
+
+  /* ---------- lista del día ---------- */
+  .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .item{
+    width:100%;
+    text-align:left;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 13px;
+    display:flex;
+    gap:11px;
+    align-items:flex-start;
+    min-height:48px;
+    box-shadow:0 1px 2px rgba(31,26,23,.04);
+  }
+  .item:active{opacity:.88;}
+  .item .punto{
+    flex:0 0 auto;
+    width:20px;height:20px;border-radius:50%;
+    border:2px solid #C9BEB2;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.72rem;font-weight:800;color:#fff;
+  }
+  .item .cuerpo{flex:1 1 auto;min-width:0;}
+  .item .t{display:block;font-size:.95rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere;}
+  .item .s{display:block;font-size:.78rem;color:var(--ink-faint);margin-top:3px;}
+  .item .s .marca-mini{display:inline-block;border-radius:999px;color:#fff;padding:1px 8px;font-size:.7rem;font-weight:700;letter-spacing:.05em;}
+  .item.hecho .punto{background:var(--green);border-color:var(--green);}
+  .item.hecho .t{text-decoration:line-through;color:var(--ink-faint);}
+  .item.luego .punto{border-color:#C9A227;}
+  .item.luego .punto::after{content:"→";color:#8C837B;font-size:.8rem;font-weight:800;}
+  .item.otro .punto{border-color:var(--terra);}
+  .item.otro .punto::after{content:"↗";color:var(--terra);font-size:.78rem;font-weight:800;}
+  .item.otro .t{color:var(--ink-soft);}
+  .item.elegida{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra) inset, var(--shadow);}
+  .item.hecho,.item.luego,.item.otro{opacity:.78;}
+  .item.hecho .marca-mini,.item.luego .marca-mini,.item.otro .marca-mini{opacity:.85;}
+  .item.hecho .t{text-decoration:line-through;text-decoration-thickness:1.5px;}
+
+  /* ---------- luna ---------- */
+  .luna{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px 18px;
+    display:flex;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .luna .emoji{font-size:2.5rem;line-height:1;}
+  .luna .cuerpo{flex:1 1 180px;min-width:0;}
+  .luna .tit{font-weight:650;font-size:.98rem;}
+  .luna .cifras{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;}
+  .luna .meta{font-size:.82rem;color:var(--ink-faint);margin-top:1px;}
+  .luna .faltan{font-size:.9rem;color:var(--terra);font-weight:650;margin-top:6px;}
+  .luna .lograda{font-size:.95rem;color:var(--green);font-weight:700;margin-top:6px;}
+
+  /* ---------- día cerrado ---------- */
+  .cerrado{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px 18px;
+    text-align:center;
+  }
+  .cerrado h2{font-size:1.5rem;}
+  .cerrado p{color:var(--ink-soft);margin:8px 0 0;font-size:.94rem;}
+
+  /* ---------- error ---------- */
+  .error{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 18px;
+    text-align:center;
+    margin-top:26px;
+  }
+  .error p{margin:0 0 14px;font-weight:650;}
+
+  /* ---------- celebración ---------- */
+  .confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50;}
+  .confeti i{
+    position:absolute;
+    width:8px;height:8px;border-radius:2px;
+    display:block;
+    animation:saltar .85s ease-out forwards;
+  }
+  @keyframes saltar{
+    0%{transform:translate(0,0) scale(.6);opacity:1;}
+    100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0;}
+  }
+  .frase{
+    position:fixed;
+    left:50%;
+    top:44%;
+    transform:translate(-50%,-50%);
+    background:var(--ink);
+    color:#fff;
+    font-weight:650;
+    font-size:1.02rem;
+    padding:11px 20px;
+    border-radius:999px;
+    z-index:60;
+    pointer-events:none;
+    animation:salir 1.4s ease-out forwards;
+    box-shadow:0 8px 24px rgba(31,26,23,.25);
+  }
+  @keyframes salir{
+    0%{opacity:0;transform:translate(-50%,-40%) scale(.94);}
+    18%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+    70%{opacity:1;}
+    100%{opacity:0;transform:translate(-50%,-72%) scale(1);}
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header id="cabecera">
+    <div class="fecha" id="fechaTxt"></div>
+    <div class="racha" id="rachaTxt" hidden></div>
+    <p class="mensaje" id="mensajeTxt"></p>
+    <div class="aviso" id="avisoTxt" hidden></div>
+  </header>
+
+  <section id="secAgenda">
+    <div class="seccion-titulo">Agenda</div>
+    <div class="agenda" id="agenda"></div>
+  </section>
+
+  <section id="secAhora">
+    <div class="seccion-titulo">Ahora</div>
+    <div id="zonaAhora"></div>
+  </section>
+
+  <section id="secBarra">
+    <div class="seccion-titulo">Barra del día</div>
+    <div class="barra-top">
+      <span class="barra-txt" id="barraTxt"></span>
+      <span class="barra-min" id="barraMin"></span>
+    </div>
+    <div class="barra" id="barra"></div>
+    <div id="prepBloque"></div>
+  </section>
+
+  <section id="secLista">
+    <div class="seccion-titulo">Lista del día</div>
+    <ul class="lista" id="lista"></ul>
+  </section>
+
+  <section id="secLuna">
+    <div class="seccion-titulo">La luna</div>
+    <div id="zonaLuna"></div>
+  </section>
+
+  <section id="secError" hidden>
+    <div class="error">
+      <p>No se pudo cargar el panel</p>
+      <button class="btn" id="btnReintentar" type="button">Reintentar</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var MARCAS = ["MF3", "TERRACOTTA", "LIVING", "GREEN PATH", "DINDON", "EV", "OTRO"];
+  var COLORES = {
+    "MF3": "#1F3A5F",
+    "TERRACOTTA": "#C0603A",
+    "LIVING": "#6B8F71",
+    "GREEN PATH": "#3B7D3A",
+    "DINDON": "#8A5A44",
+    "EV": "#5A4E8A",
+    "OTRO": "#777"
+  };
+  var FRASES = ["Una menos.", "Bien. Siguiente.", "Eso ya no pesa.", "Sigue así.", "Hecho. A por la siguiente."];
+  var DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  var datos = null;          // panel.json ya validado
+  var estado = { tareas: {}, ordenLuego: [], elegida: null };
+  var fraseIdx = 0;
+  var timerRefresco = null;
+
+  /* ---------------- utilidades ---------------- */
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function claveMarca(m) { return "m-" + String(m).replace(/\s+/g, "").toUpperCase(); }
+
+  function hoyISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  function fechaLocal(iso) {
+    var p = String(iso || "").split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  function esFinde(d) { var n = d.getDay(); return n === 0 || n === 6; }
+
+  function diasEntre(a, b) { return Math.round((b - a) / 86400000); }
+
+  function ahoraMinutos() {
+    var d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  }
+
+  function hhmmAMin(h) {
+    var p = String(h || "00:00").split(":");
+    return Number(p[0]) * 60 + Number(p[1]);
+  }
+
+  function eurosES(n) {
+    var v = Math.round(Number(n) || 0);
+    var s = String(Math.abs(v));
+    var out = "";
+    while (s.length > 3) {
+      out = "." + s.slice(-3) + out;
+      s = s.slice(0, -3);
+    }
+    out = s + out;
+    return (v < 0 ? "-" : "") + out;
+  }
+
+  function numeroES(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function faseLuna(pct) {
+    if (pct < 12.5) return "🌑";
+    if (pct < 37.5) return "🌒";
+    if (pct < 62.5) return "🌓";
+    if (pct < 87.5) return "🌔";
+    return "🌕";
+  }
+
+  /* ---------------- almacenamiento ---------------- */
+
+  function claveEstado() { return "panel:" + (datos ? datos.fecha : "sin-fecha"); }
+
+  function leerEstado() {
+    estado = { tareas: {}, ordenLuego: [], elegida: null };
+    if (!datos) return;
+    var crudo = null;
+    try { crudo = localStorage.getItem(claveEstado()); } catch (e) { crudo = null; }
+    if (!crudo) return;
+    var o;
+    try { o = JSON.parse(crudo); } catch (e) { return; }
+    if (!o || typeof o !== "object") return;
+
+    var vivos = {};
+    (datos.tareas || []).forEach(function (t) { vivos[t.id] = true; });
+
+    if (o.tareas && typeof o.tareas === "object") {
+      Object.keys(o.tareas).forEach(function (id) {
+        var v = o.tareas[id];
+        if (!vivos[id]) return;
+        if (v === "hecho" || v === "luego" || v === "otro") estado.tareas[id] = v;
+      });
+    }
+    if (Array.isArray(o.ordenLuego)) {
+      estado.ordenLuego = o.ordenLuego.filter(function (id) {
+        return vivos[id] && estado.tareas[id] === "luego";
+      });
+      // los "luego" sin orden explícito se añaden al final
+      (datos.tareas || []).forEach(function (t) {
+        if (estado.tareas[t.id] === "luego" && estado.ordenLuego.indexOf(t.id) === -1) {
+          estado.ordenLuego.push(t.id);
+        }
+      });
+    }
+    if (o.elegida && vivos[o.elegida] && estado.tareas[o.elegida] !== "hecho") {
+      estado.elegida = o.elegida;
+    }
+  }
+
+  function guardarEstado() {
+    try {
+      localStorage.setItem(claveEstado(), JSON.stringify({
+        tareas: estado.tareas,
+        ordenLuego: estado.ordenLuego,
+        elegida: estado.elegida
+      }));
+    } catch (e) { /* almacenamiento no disponible: se sigue igual */ }
+  }
+
+  /* ---------------- racha y días cerrados ---------------- */
+
+  function leerCerrados() {
+    var crudo = null;
+    try { crudo = localStorage.getItem("racha"); } catch (e) { return []; }
+    var o;
+    try { o = JSON.parse(crudo); } catch (e) { return []; }
+    if (!o || !Array.isArray(o.fechas)) return [];
+    return o.fechas.filter(function (f) { return typeof f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(f); });
+  }
+
+  function guardarCerrados(lista) {
+    try {
+      localStorage.setItem("racha", JSON.stringify({ fechas: lista, racha: calcularRacha(lista) }));
+    } catch (e) { /* sin almacenamiento */ }
+  }
+
+  function marcarCerrado(iso) {
+    var lista = leerCerrados();
+    if (lista.indexOf(iso) === -1) {
+      lista.push(iso);
+      lista.sort();
+    }
+    guardarCerrados(lista);
+  }
+
+  function calcularRacha(lista, referencia) {
+    var cerradas = {};
+    lista.forEach(function (f) { cerradas[f] = true; });
+    var hoy = referencia ? new Date(referencia.getTime()) : new Date();
+    var cursor = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    var hoyIso = cursor.getFullYear() + "-" + ("0" + (cursor.getMonth() + 1)).slice(-2) + "-" + ("0" + cursor.getDate()).slice(-2);
+    if (!cerradas[hoyIso]) {
+      cursor = new Date(cursor.getTime() - 86400000);
+    }
+    var cuenta = 0;
+    for (var i = 0; i < 400; i++) {
+      var iso = cursor.getFullYear() + "-" + ("0" + (cursor.getMonth() + 1)).slice(-2) + "-" + ("0" + cursor.getDate()).slice(-2);
+      if (cerradas[iso]) { cuenta++; }
+      else if (!esFinde(cursor)) { break; }
+      cursor = new Date(cursor.getTime() - 86400000);
+    }
+    return cuenta;
+  }
+
+  function rachaActual() {
+    var cruda = null;
+    try { cruda = localStorage.getItem("racha"); } catch (e) { cruda = null; }
+    if (cruda) {
+      try {
+        var o = JSON.parse(cruda);
+        if (o && typeof o.racha === "number" && o.racha > 0) return o.racha;
+      } catch (e) { /* se recalcula */ }
+    }
+    return calcularRacha(leerCerrados());
+  }
+
+  /* ---------------- selección de la tarea "Ahora" ---------------- */
+
+  function tareaPorId(id) {
+    var lista = datos.tareas || [];
+    for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i];
+    return null;
+  }
+
+  function ordenarAhora() {
+    var res = [];
+    var lista = datos.tareas || [];
+
+    if (estado.elegida) {
+      var e = tareaPorId(estado.elegida);
+      if (e && estado.tareas[e.id] !== "hecho") res.push(e);
+    }
+    lista.forEach(function (t) {
+      if (estado.tareas[t.id]) return;
+      if (res.indexOf(t) !== -1) return;
+      res.push(t);
+    });
+    estado.ordenLuego.forEach(function (id) {
+      var t = tareaPorId(id);
+      if (t && estado.tareas[t.id] === "luego") res.push(t);
+    });
+    return res;
+  }
+
+  function pendientesTotales() {
+    return (datos.tareas || []).filter(function (t) {
+      return !estado.tareas[t.id] || estado.tareas[t.id] === "luego";
+    }).length;
+  }
+
+  /* ---------------- render ---------------- */
+
+  function render() {
+    if (!datos) return;
+    renderCabecera();
+    renderAgenda();
+    renderAhora();
+    renderBarra();
+    renderLista();
+    renderLuna();
+  }
+
+  function renderCabecera() {
+    var d = fechaLocal(datos.fecha);
+    var dia = DIAS[d.getDay()];
+    var txt = dia + " " + d.getDate() + " de " + MESES[d.getMonth()];
+    $("fechaTxt").textContent = txt;
+
+    var r = rachaActual();
+    var el = $("rachaTxt");
+    if (r > 0) {
+      el.textContent = "🔥 " + r + (r === 1 ? " día seguido" : " días seguidos");
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+
+    $("mensajeTxt").textContent = datos.mensaje || "";
+
+    var hoy = hoyISO();
+    var av = $("avisoTxt");
+    if (datos.fecha !== hoy) {
+      av.textContent = "Este es el panel del " + datos.fecha + ". MASTER aún no ha preparado el de hoy";
+      av.hidden = false;
+    } else {
+      av.hidden = true;
+    }
+  }
+
+  function renderAgenda() {
+    var cont = $("agenda");
+    cont.innerHTML = "";
+    var ag = datos.agenda || [];
+    if (!ag.length) {
+      cont.classList.add("vacia");
+      cont.textContent = "Sin agenda para hoy.";
+      return;
+    }
+    cont.classList.remove("vacia");
+
+    var hoy = datos.fecha === hoyISO();
+    var ahora = ahoraMinutos();
+    var idxActual = -1;
+
+    if (hoy) {
+      for (var i = 0; i < ag.length; i++) {
+        var m = hhmmAMin(ag[i].hora);
+        if (m <= ahora) idxActual = i;
+      }
+      if (idxActual === -1) {
+        for (var j = 0; j < ag.length; j++) {
+          if (hhmmAMin(ag[j].hora) > ahora) { idxActual = j; break; }
+        }
+      }
+    }
+
+    ag.forEach(function (ev, i) {
+      var d = document.createElement("div");
+      d.className = "ev";
+      if (hoy && i < idxActual) d.classList.add("pasada");
+      if (hoy && i === idxActual) d.classList.add("actual");
+      d.innerHTML = '<div class="h">' + esc(ev.hora) + '</div><div class="t">' + esc(ev.texto) + "</div>";
+      cont.appendChild(d);
+    });
+  }
+
+  function htmlAyuda(a) {
+    var t = a.tipo;
+    if (t === "nota") {
+      return '<div class="ayuda"><div class="nota">' + esc(a.texto) + "</div></div>";
+    }
+    if (t === "enlace") {
+      var url = esc(a.url || "#");
+      return '<div class="ayuda"><a class="btn-enlace" href="' + url + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(a.texto) + "</a></div>";
+    }
+    if (t === "mensaje") {
+      return '<div class="ayuda"><div class="ayuda-fila"><div class="recuadro">' + esc(a.texto) +
+        '</div><button class="btn-copiar" type="button" data-copiar>Copiar</button></div></div>';
+    }
+    return "";
+  }
+
+  function renderAhora() {
+    var zona = $("zonaAhora");
+    var orden = ordenarAhora();
+    var sinNada = (datos.tareas || []).length === 0;
+
+    if (sinNada) {
+      zona.innerHTML = '<div class="cerrado"><h2>Día cerrado 🎉</h2><p>No había tareas para hoy.</p></div>';
+      return;
+    }
+
+    var t = orden.length ? orden[0] : null;
+
+    if (!t) {
+      // día cerrado: no quedan pendientes ni "luego"
+      marcarCerrado(datos.fecha);
+      zona.innerHTML =
+        '<div class="cerrado"><h2>Día cerrado 🎉</h2>' +
+        "<p>Todo lo que había para hoy está hecho. Buen trabajo.</p></div>";
+      lanzarCelebracionGrande(zona);
+      return;
+    }
+
+    var col = COLORES[t.marca] || COLORES.OTRO;
+    var html = '<div class="ahora">';
+    html += '<span class="marca ' + claveMarca(t.marca) + '" style="background:' + col + '">' + esc(t.marca) + "</span>";
+    html += '<h3 class="titulo-tarea">' + esc(t.titulo) + "</h3>";
+    html += '<div class="meta-line">';
+    html += '<span class="min">' + numeroES(t.minutos) + " min</span>";
+    html += "</div>";
+    if (t.mueve) html += '<div class="detalle"><span class="ico">⚡</span>' + esc(t.mueve) + "</div>";
+    if (t.plazo) html += '<div class="detalle"><span class="ico">⏰</span>' + esc(t.plazo) + "</div>";
+    if ((t.ayudas || []).length) {
+      html += '<div class="ayudas">';
+      t.ayudas.forEach(function (a) { html += htmlAyuda(a); });
+      html += "</div>";
+    }
+    html += '<div class="acciones">' +
+      '<button class="btn btn-hecho" type="button" id="btnHecho">Hecho</button>' +
+      '<button class="btn btn-menor" type="button" id="btnLuego">Luego</button>' +
+      '<button class="btn btn-menor" type="button" id="btnOtro">Pásalo a otro</button>' +
+      "</div>";
+    html += "</div>";
+    zona.innerHTML = html;
+
+    $("btnHecho").addEventListener("click", function (ev) {
+      marcarHecho(ev.currentTarget);
+    });
+    $("btnLuego").addEventListener("click", function () {
+      marcar("luego");
+    });
+    $("btnOtro").addEventListener("click", function () {
+      marcar("otro");
+    });
+
+    var copiadores = zona.querySelectorAll("[data-copiar]");
+    for (var i = 0; i < copiadores.length; i++) {
+      copiadores[i].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        var recuadro = btn.parentNode.querySelector(".recuadro");
+        var texto = recuadro ? recuadro.textContent : "";
+        copiar(texto, btn);
+      });
+    }
+  }
+
+  function copiar(texto, btn) {
+    function ok() {
+      btn.textContent = "Copiado ✓";
+      btn.classList.add("ok");
+      setTimeout(function () {
+        btn.textContent = "Copiar";
+        btn.classList.remove("ok");
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(ok, function () { fallbackCopiar(texto, ok); });
+    } else {
+      fallbackCopiar(texto, ok);
+    }
+  }
+
+  function fallbackCopiar(texto, ok) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      ok();
+    } catch (e) { /* sin portapapeles */ }
+  }
+
+  function marcarHecho(btn) {
+    var t = ordenarAhora()[0];
+    if (!t) return;
+    estado.tareas[t.id] = "hecho";
+    estado.ordenLuego = estado.ordenLuego.filter(function (id) { return id !== t.id; });
+    if (estado.elegida === t.id) estado.elegida = null;
+    guardarEstado();
+    celebrar(btn);
+    frase();
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* sin vibración */ } }
+    render();
+  }
+
+  function marcar(tipo) {
+    var t = ordenarAhora()[0];
+    if (!t) return;
+    if (tipo === "luego") {
+      estado.tareas[t.id] = "luego";
+      estado.ordenLuego = estado.ordenLuego.filter(function (id) { return id !== t.id; });
+      estado.ordenLuego.push(t.id);
+    } else {
+      estado.tareas[t.id] = "otro";
+      estado.ordenLuego = estado.ordenLuego.filter(function (id) { return id !== t.id; });
+    }
+    if (estado.elegida === t.id) estado.elegida = null;
+    guardarEstado();
+    render();
+  }
+
+  /* ---------------- celebración ---------------- */
+
+  var COLORES_CONFETI = ["#C0603A", "#2E7D32", "#1F3A5F", "#E0A93B", "#6B8F71", "#5A4E8A", "#D9C7A8", "#8A5A44"];
+
+  function confeti(origen, cantidad, grande) {
+    var capa = document.createElement("div");
+    capa.className = "confeti";
+    var rect = { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    if (origen && typeof origen.getBoundingClientRect === "function") {
+      try { rect = origen.getBoundingClientRect(); } catch (e) { /* rect por defecto */ }
+    }
+    var x0 = rect.left + rect.width / 2;
+    var y0 = rect.top + rect.height / 2;
+    var radio = grande ? Math.max(window.innerWidth, window.innerHeight) * 0.55 : 150;
+    for (var i = 0; i < cantidad; i++) {
+      var p = document.createElement("i");
+      var ang = (Math.PI * 2 * i) / cantidad + Math.random() * 0.5;
+      var dist = radio * (0.45 + Math.random() * 0.55);
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist - (grande ? 90 : 40);
+      p.style.left = x0 + "px";
+      p.style.top = y0 + "px";
+      p.style.background = COLORES_CONFETI[i % COLORES_CONFETI.length];
+      p.style.setProperty("--dx", dx + "px");
+      p.style.setProperty("--dy", dy + "px");
+      p.style.animationDuration = (grande ? 1.1 + Math.random() * 0.5 : 0.7 + Math.random() * 0.25) + "s";
+      p.style.animationDelay = (Math.random() * 0.12) + "s";
+      capa.appendChild(p);
+    }
+    document.body.appendChild(capa);
+    setTimeout(function () { if (capa.parentNode) capa.parentNode.removeChild(capa); }, 1900);
+  }
+
+  function celebrar(btn) {
+    confeti(btn, 20, false);
+  }
+
+  function lanzarCelebracionGrande(zona) {
+    var rect = { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    if (zona && typeof zona.getBoundingClientRect === "function") {
+      try { rect = zona.getBoundingClientRect(); } catch (e) { /* rect por defecto */ }
+    }
+    confeti({ left: rect.left + (rect.width || 0) / 2, top: (rect.top || 0) + 40, width: 0, height: 0 }, 44, true);
+  }
+
+  function frase() {
+    var txt = FRASES[fraseIdx % FRASES.length];
+    fraseIdx++;
+    var el = document.createElement("div");
+    el.className = "frase";
+    el.textContent = txt;
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
+  }
+
+  /* ---------------- barra del día ---------------- */
+
+  function renderBarra() {
+    var prep = datos.preparado || [];
+    var tareas = datos.tareas || [];
+    var total = prep.length + tareas.length;
+
+    var hechas = 0, pasadas = 0, minutos = 0;
+    tareas.forEach(function (t) {
+      var s = estado.tareas[t.id];
+      if (s === "hecho") hechas++;
+      else if (s === "otro") pasadas++;
+      if (!s || s === "luego") minutos += Number(t.minutos) || 0;
+    });
+
+    var lleno = prep.length + hechas + pasadas;
+
+    var barra = $("barra");
+    barra.innerHTML = "";
+    if (total === 0) {
+      $("barraTxt").textContent = "Nada planeado";
+      $("barraMin").textContent = "";
+      $("prepBloque").innerHTML = "";
+      return;
+    }
+
+    prep.forEach(function () {
+      var s = document.createElement("span");
+      s.className = "seg prep";
+      barra.appendChild(s);
+    });
+    tareas.forEach(function (t) {
+      var s = document.createElement("span");
+      var st = estado.tareas[t.id];
+      if (st === "hecho" || st === "otro") s.className = "seg lleno";
+      else s.className = "seg";
+      barra.appendChild(s);
+    });
+
+    $("barraTxt").textContent = (lleno * 2 < total)
+      ? "Llevas " + lleno + " de " + total
+      : (total - lleno === 0 ? "Todo hecho" : "Te quedan " + (total - lleno));
+
+    $("barraMin").textContent = minutos > 0 ? numeroES(minutos) + " min" : "0 min";
+
+    if (prep.length) {
+      var html = '<div class="seccion-titulo" style="margin-top:14px">Ya preparado por el equipo:</div>';
+      html += '<ul class="preparado-lista">';
+      prep.forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
+      html += "</ul>";
+      $("prepBloque").innerHTML = html;
+    } else {
+      $("prepBloque").innerHTML = "";
+    }
+  }
+
+  /* ---------------- lista del día ---------------- */
+
+  function renderLista() {
+    var ul = $("lista");
+    ul.innerHTML = "";
+    var ahoraId = ordenarAhora().length ? ordenarAhora()[0].id : null;
+
+    (datos.tareas || []).forEach(function (t) {
+      var s = estado.tareas[t.id] || "";
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "item " + (s || "pendiente");
+      if (t.id === ahoraId) b.classList.add("elegida");
+
+      var punto = s === "hecho" ? "✓" : (s === "luego" ? "→" : (s === "otro" ? "↗" : ""));
+      var estadoTxt = s === "hecho" ? "hecho" : (s === "luego" ? "luego" : (s === "otro" ? "a otro" : "pendiente"));
+
+      b.innerHTML =
+        '<span class="punto">' + esc(punto) + "</span>" +
+        '<span class="cuerpo"><span class="t">' + esc(t.titulo) + "</span>" +
+        '<span class="s"><span class="marca-mini" style="background:' + (COLORES[t.marca] || COLORES.OTRO) + '">' +
+        esc(t.marca) + '</span> · ' + esc(estadoTxt) + " · " + numeroES(t.minutos) + " min</span></span>";
+
+      b.addEventListener("click", function () { tocarTarea(t.id); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+
+    if (!(datos.tareas || []).length) {
+      ul.innerHTML = '<li class="item" style="justify-content:center;color:#8C837B">No hay tareas para hoy.</li>';
+    }
+  }
+
+  function tocarTarea(id) {
+    var s = estado.tareas[id];
+    if (s) {
+      // deshacer: devuelve a pendiente
+      delete estado.tareas[id];
+      estado.ordenLuego = estado.ordenLuego.filter(function (x) { return x !== id; });
+      if (estado.elegida === id) estado.elegida = null;
+    } else if (estado.elegida === id) {
+      // tocarla otra vez quita la eleccion: vuelve al orden del JSON
+      estado.elegida = null;
+    } else {
+      estado.elegida = id;
+    }
+    guardarEstado();
+    render();
+  }
+
+  /* ---------------- luna ---------------- */
+
+  function renderLuna() {
+    var l = datos.luna || { titulo: "", actual: 0, meta: 0, unidad: "€" };
+    var actual = Number(l.actual) || 0;
+    var meta = Number(l.meta) || 0;
+    var pct = meta > 0 ? (actual / meta) * 100 : 0;
+    var emoji = faseLuna(pct);
+    var faltan = meta - actual;
+
+    var html = '<div class="luna">';
+    html += '<div class="emoji">' + emoji + "</div>";
+    html += '<div class="cuerpo">';
+    html += '<div class="tit">' + esc(l.titulo) + "</div>";
+    if (meta <= 0) {
+      $("zonaLuna").innerHTML = html + '<div class="meta">Meta pendiente: dile a MASTER tu cifra.</div></div></div>';
+      return;
+    }
+    html += '<div class="cifras">' + eurosES(actual) + " " + esc(l.unidad) + "</div>";
+    html += '<div class="meta">meta ' + eurosES(meta) + " " + esc(l.unidad) + "</div>";
+    if (meta > 0 && actual >= meta) {
+      html += '<div class="lograda">¡Luna alcanzada!</div>';
+    } else {
+      html += '<div class="faltan">Faltan ' + eurosES(faltan) + " " + esc(l.unidad) + "</div>";
+    }
+    html += "</div></div>";
+    $("zonaLuna").innerHTML = html;
+  }
+
+  /* ---------------- carga ---------------- */
+
+  function validar(d) {
+    if (!d || typeof d !== "object") return "el panel no es un objeto JSON";
+    if (typeof d.fecha !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)) return "falta «fecha» válida";
+    if (typeof d.generado !== "string") return "falta «generado»";
+    if (typeof d.mensaje !== "string") return "falta «mensaje»";
+    if (!Array.isArray(d.agenda)) return "falta la lista «agenda»";
+    if (!Array.isArray(d.preparado)) return "falta la lista «preparado»";
+    if (!Array.isArray(d.tareas)) return "falta la lista «tareas»";
+    if (!d.luna || typeof d.luna !== "object") return "falta «luna»";
+    return null;
+  }
+
+  function cargar() {
+    $("secError").hidden = true;
+    fetch("panel.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        var err = validar(d);
+        if (err) throw new Error(err);
+        datos = d;
+        leerEstado();
+        render();
+      })
+      .catch(function (e) {
+        $("secError").hidden = false;
+      });
+  }
+
+  function arrancar() {
+    $("btnReintentar").addEventListener("click", cargar);
+    cargar();
+    if (timerRefresco) clearInterval(timerRefresco);
+    timerRefresco = setInterval(cargar, 10 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") cargar();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", arrancar);
+  } else {
+    arrancar();
+  }
+})();
+</script>
+</body>
+</html>

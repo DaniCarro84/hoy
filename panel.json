@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-11-28",
+  "generado": "2026-11-28T08:30",
+  "mensaje": "Primer panel. Desde el lunes lo prepara MASTER cada mañana con lo que solo puedes hacer tú.",
+  "agenda": [],
+  "preparado": [
+    "Panel del día construido y publicado"
+  ],
+  "tareas": [
+    {
+      "id": "icono-movil",
+      "titulo": "Poner el panel como icono en el móvil",
+      "marca": "OTRO",
+      "minutos": 1,
+      "ayudas": [
+        {"tipo": "nota", "texto": "iPhone: abre este enlace en Safari → botón Compartir → «Añadir a pantalla de inicio».\nAndroid: abre en Chrome → menú ⋮ → «Añadir a pantalla de inicio»."}
+      ]
+    },
+    {
+      "id": "cifra-luna",
+      "titulo": "Decirle a MASTER la cifra de la luna de diciembre",
+      "marca": "OTRO",
+      "minutos": 2,
+      "mueve": "La meta que verás abajo cada día",
+      "ayudas": [
+        {"tipo": "nota", "texto": "Dos preguntas:\n1. ¿Qué cuenta: lo facturado o lo cobrado?\n2. ¿Cuánto quieres alcanzar en diciembre?"}
+      ]
+    }
+  ],
+  "luna": {
+    "titulo": "La luna de diciembre",
+    "actual": 0,
+    "meta": 0,
+    "unidad": "€"
+  }
+}
