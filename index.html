@@ -1000,7 +1000,8 @@
 
   function renderLuna() {
     var l = datos.luna || { titulo: "", actual: 0, meta: 0, unidad: "€" };
-    var actual = Number(l.actual) || 0;
+    var disponible = typeof l.actual === "number" && Number.isFinite(l.actual);
+    var actual = disponible ? l.actual : 0;
     var meta = Number(l.meta) || 0;
     var pct = meta > 0 ? (actual / meta) * 100 : 0;
     var emoji = faseLuna(pct);
@@ -1010,11 +1011,16 @@
     html += '<div class="emoji">' + emoji + "</div>";
     html += '<div class="cuerpo">';
     html += '<div class="tit">' + esc(l.titulo) + "</div>";
-    if (meta <= 0) {
-      $("zonaLuna").innerHTML = html + '<div class="meta">Meta pendiente: dile a MASTER tu cifra.</div></div></div>';
+    if (disponible) {
+      html += '<div class="cifras">' + eurosES(actual) + " " + esc(l.unidad) + "</div>";
+    } else {
+      html += '<div class="meta">Facturación pendiente de comprobar.</div>';
+    }
+    if (meta <= 0 || !disponible) {
+      if (meta <= 0) html += '<div class="meta">Meta pendiente.</div>';
+      $("zonaLuna").innerHTML = html + "</div></div>";
       return;
     }
-    html += '<div class="cifras">' + eurosES(actual) + " " + esc(l.unidad) + "</div>";
     html += '<div class="meta">meta ' + eurosES(meta) + " " + esc(l.unidad) + "</div>";
     if (meta > 0 && actual >= meta) {
       html += '<div class="lograda">¡Luna alcanzada!</div>';

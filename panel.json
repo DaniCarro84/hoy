@@ -1,36 +1,128 @@
 {
   "fecha": "2026-11-28",
-  "generado": "2026-11-28T08:30",
-  "mensaje": "Primer panel. Desde el lunes lo prepara MASTER cada mañana con lo que solo puedes hacer tú.",
+  "generado": "2026-11-28T13:14:12+01:00",
+  "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
-  "preparado": [
-    "Panel del día construido y publicado"
-  ],
+  "preparado": [],
   "tareas": [
     {
-      "id": "icono-movil",
-      "titulo": "Poner el panel como icono en el móvil",
-      "marca": "OTRO",
-      "minutos": 1,
+      "id": "asuntos-expediente-6c48ca799e0c",
+      "titulo": "Revisar los documentos preparados para firma",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Revisión operativa del expediente",
+      "plazo": "29/11/2026",
       "ayudas": [
-        {"tipo": "nota", "texto": "iPhone: abre este enlace en Safari → botón Compartir → «Añadir a pantalla de inicio».\nAndroid: abre en Chrome → menú ⋮ → «Añadir a pantalla de inicio»."}
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=A9:Z9"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre el expediente y revisa los documentos que figuran en Para firmar."
+        }
       ]
     },
     {
-      "id": "cifra-luna",
-      "titulo": "Decirle a MASTER la cifra de la luna de diciembre",
-      "marca": "OTRO",
-      "minutos": 2,
-      "mueve": "La meta que verás abajo cada día",
+      "id": "asuntos-expediente-71765d67adef",
+      "titulo": "Decidir sobre una actuación preparada",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Revisión operativa del expediente",
+      "plazo": "29/11/2026",
       "ayudas": [
-        {"tipo": "nota", "texto": "Dos preguntas:\n1. ¿Qué cuenta: lo facturado o lo cobrado?\n2. ¿Cuánto quieres alcanzar en diciembre?"}
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=A109:Z109"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre el expediente y comprueba el registro anterior. Decide después de cotejarlo."
+        }
+      ]
+    },
+    {
+      "id": "asuntos-expediente-76fe31b4a399",
+      "titulo": "Revisar los documentos preparados para firma",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Revisión operativa del expediente",
+      "plazo": "29/11/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=A111:Z111"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre el expediente y revisa los documentos que figuran en Para firmar."
+        }
+      ]
+    },
+    {
+      "id": "asuntos-expediente-94c15578fbd7",
+      "titulo": "Decidir sobre una actuación preparada",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Revisión operativa del expediente",
+      "plazo": "29/11/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=A8:Z8"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre el expediente y comprueba el registro anterior. Decide después de cotejarlo."
+        }
+      ]
+    },
+    {
+      "id": "obra-b4ff264fc03e",
+      "titulo": "Llamar por la obra 26001",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Desbloquear el siguiente hito de la obra",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://docs.google.com/spreadsheets/d/13NA4Uf_G7u3LYA5YWw73EX0gjDtuepSeXFfZkt6k9Sk/edit#gid=987696539&range=A220:Z220"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la acción y consulta el siguiente paso."
+        }
+      ]
+    },
+    {
+      "id": "pagos-transferencias",
+      "titulo": "Decidir las transferencias pendientes",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "2 pagos manuales con importe confirmado",
+      "plazo": "01/11/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/1A7G8xGM0D_Dzig-5n11fvBz-Q6cCEQyL/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Contrasta en el Excel si siguen pendientes y decide cuáles autorizar."
+        }
       ]
     }
   ],
   "luna": {
-    "titulo": "La luna de diciembre",
-    "actual": 0,
-    "meta": 0,
+    "titulo": "Facturado este mes",
+    "actual": 61677.19,
+    "meta": null,
     "unidad": "€"
   }
 }
