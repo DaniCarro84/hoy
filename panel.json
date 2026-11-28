@@ -1,10 +1,34 @@
 {
   "fecha": "2026-11-28",
-  "generado": "2026-11-28T13:44:06+01:00",
+  "generado": "2026-11-28T17:23:56+01:00",
   "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
   "preparado": [],
   "tareas": [
+    {
+      "id": "asuntos-expediente-71765d67adef",
+      "titulo": "Atender la actuación documental inmediata",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "Actuación documental inmediata · Entrega candidata 30/11/2026",
+      "plazo": "Revisión operativa 29/11/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir lo preparado para firma",
+          "url": "https://drive.google.com/drive/folders/1Kg_-_ZBjan7FiMEa6_Yfi60ad-T-toek"
+        },
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la acción registrada",
+          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E109:X109"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Comprueba el registro anterior antes de decidir sobre el paquete preparado."
+        }
+      ]
+    },
     {
       "id": "asuntos-expediente-6c48ca799e0c",
       "titulo": "Revisar los paquetes preparados para firma",
@@ -26,30 +50,6 @@
         {
           "tipo": "nota",
           "texto": "Abre directamente los paquetes preparados y coteja su situación en el registro."
-        }
-      ]
-    },
-    {
-      "id": "asuntos-expediente-71765d67adef",
-      "titulo": "Cotejar los escritos antes de firmar",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Revisión operativa del expediente",
-      "plazo": "29/11/2026",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir lo preparado para firma",
-          "url": "https://drive.google.com/drive/folders/1Kg_-_ZBjan7FiMEa6_Yfi60ad-T-toek"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E109:X109"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Comprueba el registro anterior antes de decidir sobre el paquete preparado."
         }
       ]
     },
@@ -106,7 +106,7 @@
       "titulo": "Llamar por la obra 26001",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "Desbloquear la decisión técnica registrada",
+      "mueve": "Desbloquear la decisión técnica registrada · ACCIONES carece de importe y fecha objetivo o de hito para este hito",
       "ayudas": [
         {
           "tipo": "enlace",
@@ -116,7 +116,7 @@
         {
           "tipo": "enlace",
           "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/13NA4Uf_G7u3LYA5YWw73EX0gjDtuepSeXFfZkt6k9Sk/edit#gid=987696539&range=T220:Z220"
+          "url": "https://docs.google.com/spreadsheets/d/13NA4Uf_G7u3LYA5YWw73EX0gjDtuepSeXFfZkt6k9Sk/edit#gid=987696539&range=A220:Z220"
         },
         {
           "tipo": "nota",
@@ -125,17 +125,17 @@
       ]
     },
     {
-      "id": "oferta-15f9906ebfa4",
-      "titulo": "Llamar para seguir la oferta 26004",
+      "id": "oferta-36a351c386ac",
+      "titulo": "Llamar para seguir la oferta 26017",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "296 días desde el envío sin respuesta comprobada",
-      "plazo": "10/02/2026",
+      "mueve": "2.549,00 € + IVA · 271 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
+      "plazo": "Plazo de aceptación 07/03/2026",
       "ayudas": [
         {
           "tipo": "enlace",
           "texto": "Abrir la fuente",
-          "url": "https://drive.google.com/file/d/11x6dCLmZDMzh8WQqhs6n62FDonUKIpi1/view"
+          "url": "https://drive.google.com/file/d/1ZfjF_0W7nwXgLEYkCM1TYaVyk65C30MA/view"
         },
         {
           "tipo": "nota",
