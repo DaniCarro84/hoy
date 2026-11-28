@@ -1,6 +1,6 @@
 {
   "fecha": "2026-11-28",
-  "generado": "2026-11-28T13:39:53+01:00",
+  "generado": "2026-11-28T13:44:06+01:00",
   "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
   "preparado": [],
@@ -125,17 +125,17 @@
       ]
     },
     {
-      "id": "oferta-0e9ecdb51956",
-      "titulo": "Llamar para seguir la oferta 26068",
+      "id": "oferta-15f9906ebfa4",
+      "titulo": "Llamar para seguir la oferta 26004",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "64 días desde el envío sin respuesta comprobada",
-      "plazo": "30/09/2026",
+      "mueve": "296 días desde el envío sin respuesta comprobada",
+      "plazo": "10/02/2026",
       "ayudas": [
         {
           "tipo": "enlace",
           "texto": "Abrir la fuente",
-          "url": "https://drive.google.com/file/d/1BNDaTMsia4GCDi3vBKH_a9VndMwuNZTu/view"
+          "url": "https://drive.google.com/file/d/11x6dCLmZDMzh8WQqhs6n62FDonUKIpi1/view"
         },
         {
           "tipo": "nota",
