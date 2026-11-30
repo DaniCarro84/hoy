@@ -1,106 +1,10 @@
 {
-  "fecha": "2026-11-29",
-  "generado": "2026-11-29T05:45:01+01:00",
+  "fecha": "2026-11-30",
+  "generado": "2026-11-30T05:45:01+01:00",
   "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
   "preparado": [],
   "tareas": [
-    {
-      "id": "asuntos-expediente-71765d67adef",
-      "titulo": "Atender la actuación documental inmediata",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Actuación documental inmediata · Entrega candidata 30/11/2026",
-      "plazo": "Revisión operativa 29/11/2026",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir lo preparado para firma",
-          "url": "https://drive.google.com/drive/folders/1Kg_-_ZBjan7FiMEa6_Yfi60ad-T-toek"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E109:X109"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Comprueba el registro anterior antes de decidir sobre el paquete preparado."
-        }
-      ]
-    },
-    {
-      "id": "asuntos-expediente-6c48ca799e0c",
-      "titulo": "Revisar los paquetes preparados para firma",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Revisión operativa del expediente",
-      "plazo": "29/11/2026",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir lo preparado para firma",
-          "url": "https://drive.google.com/drive/folders/1d2Gau5mbeBQZYYZwxlOVXXKA-dhA1wRr"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E9:X9"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Abre directamente los paquetes preparados y coteja su situación en el registro."
-        }
-      ]
-    },
-    {
-      "id": "asuntos-expediente-76fe31b4a399",
-      "titulo": "Revisar el escrito preparado para firma",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Revisión operativa del expediente",
-      "plazo": "29/11/2026",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir lo preparado para firma",
-          "url": "https://drive.google.com/drive/folders/17DcxHzwrP2Kw_G8HXsJ5zSGwtU0sEmy6"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E111:X111"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Abre el escrito preparado y comprueba el registro antes de decidir."
-        }
-      ]
-    },
-    {
-      "id": "asuntos-expediente-94c15578fbd7",
-      "titulo": "Comprobar el registro antes de decidir",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Revisión operativa del expediente",
-      "plazo": "29/11/2026",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir lo preparado para firma",
-          "url": "https://drive.google.com/drive/folders/1HYbD2OyuqZGtw9urRr3N-9f4VbB67irN"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/1hrh6Ez-KBG_CugMJ4HH0S0rs8sSwN1Qyex8PZOQ8TxA/edit#gid=1001&range=E8:X8"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Comprueba el registro anterior antes de decidir sobre el paquete preparado."
-        }
-      ]
-    },
     {
       "id": "obra-b4ff264fc03e",
       "titulo": "Llamar por la obra 26001",
@@ -129,13 +33,89 @@
       "titulo": "Llamar para seguir la oferta 26017",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "2.549,00 € + IVA · 272 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
+      "mueve": "2.549,00 € + IVA · 273 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
       "plazo": "Plazo de aceptación 07/03/2026",
       "ayudas": [
         {
           "tipo": "enlace",
           "texto": "Abrir la fuente",
           "url": "https://drive.google.com/file/d/1ZfjF_0W7nwXgLEYkCM1TYaVyk65C30MA/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la oferta y confirma si la han revisado y qué les falta para decidir."
+        }
+      ]
+    },
+    {
+      "id": "oferta-68e91d5a604e",
+      "titulo": "Llamar para seguir la oferta 26020",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "1.959,00 € + IVA · 272 días desde el envío sin respuesta comprobada · Seguimiento desde 08/03/2026",
+      "plazo": "Plazo de aceptación 08/03/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/1JviB1eCHv2qMeii_aUWXLtXd04xBZeyW/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la oferta y confirma si la han revisado y qué les falta para decidir."
+        }
+      ]
+    },
+    {
+      "id": "oferta-48f596ad2224",
+      "titulo": "Llamar para seguir la oferta 26069",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "1.290,00 € con IVA · 61 días desde el envío sin respuesta comprobada · Seguimiento desde 05/10/2026",
+      "plazo": "Plazo de aceptación 15/10/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/1Q7ZPTEK5bi-IUai_nY9ZFxa-sz552eZi/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la oferta y confirma si la han revisado y qué les falta para decidir."
+        }
+      ]
+    },
+    {
+      "id": "oferta-15f9906ebfa4",
+      "titulo": "Llamar para seguir la oferta 26004",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "298 días desde el envío sin respuesta comprobada · Seguimiento desde 10/02/2026",
+      "plazo": "Plazo de aceptación 10/02/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/11x6dCLmZDMzh8WQqhs6n62FDonUKIpi1/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la oferta y confirma si la han revisado y qué les falta para decidir."
+        }
+      ]
+    },
+    {
+      "id": "oferta-d7f1b3709b1b",
+      "titulo": "Llamar para seguir la oferta 26006",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "285 días desde el envío sin respuesta comprobada · Seguimiento desde 23/02/2026",
+      "plazo": "Plazo de aceptación 23/02/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/1T6PV16jh9mwQEhqWG2ycFcHIKBxjpFC4/view"
         },
         {
           "tipo": "nota",
