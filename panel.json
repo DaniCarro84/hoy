@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-11-30",
-  "generado": "2026-11-30T05:45:01+01:00",
+  "fecha": "2026-12-01",
+  "generado": "2026-12-01T05:45:02+01:00",
   "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
   "preparado": [],
@@ -33,7 +33,7 @@
       "titulo": "Llamar para seguir la oferta 26017",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "2.549,00 € + IVA · 273 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
+      "mueve": "2.549,00 € + IVA · 274 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
       "plazo": "Plazo de aceptación 07/03/2026",
       "ayudas": [
         {
@@ -52,7 +52,7 @@
       "titulo": "Llamar para seguir la oferta 26020",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "1.959,00 € + IVA · 272 días desde el envío sin respuesta comprobada · Seguimiento desde 08/03/2026",
+      "mueve": "1.959,00 € + IVA · 273 días desde el envío sin respuesta comprobada · Seguimiento desde 08/03/2026",
       "plazo": "Plazo de aceptación 08/03/2026",
       "ayudas": [
         {
@@ -71,7 +71,7 @@
       "titulo": "Llamar para seguir la oferta 26069",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "1.290,00 € con IVA · 61 días desde el envío sin respuesta comprobada · Seguimiento desde 05/10/2026",
+      "mueve": "1.290,00 € con IVA · 62 días desde el envío sin respuesta comprobada · Seguimiento desde 05/10/2026",
       "plazo": "Plazo de aceptación 15/10/2026",
       "ayudas": [
         {
@@ -90,7 +90,7 @@
       "titulo": "Llamar para seguir la oferta 26004",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "298 días desde el envío sin respuesta comprobada · Seguimiento desde 10/02/2026",
+      "mueve": "299 días desde el envío sin respuesta comprobada · Seguimiento desde 10/02/2026",
       "plazo": "Plazo de aceptación 10/02/2026",
       "ayudas": [
         {
@@ -109,7 +109,7 @@
       "titulo": "Llamar para seguir la oferta 26006",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "285 días desde el envío sin respuesta comprobada · Seguimiento desde 23/02/2026",
+      "mueve": "286 días desde el envío sin respuesta comprobada · Seguimiento desde 23/02/2026",
       "plazo": "Plazo de aceptación 23/02/2026",
       "ayudas": [
         {
@@ -145,7 +145,7 @@
   ],
   "luna": {
     "titulo": "Facturado este mes",
-    "actual": 61677.19,
+    "actual": 0.0,
     "meta": null,
     "unidad": "€"
   }
