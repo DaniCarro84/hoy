@@ -1,39 +1,16 @@
 {
-  "fecha": "2026-12-03",
-  "generado": "2026-12-03T05:45:03+01:00",
+  "fecha": "2026-12-04",
+  "generado": "2026-12-04T05:45:03+01:00",
   "mensaje": "Elige la siguiente acción que necesita tu decisión.",
   "agenda": [],
   "preparado": [],
   "tareas": [
     {
-      "id": "obra-b4ff264fc03e",
-      "titulo": "Llamar por la obra 26001",
-      "marca": "MF3",
-      "minutos": 10,
-      "mueve": "Desbloquear la decisión técnica registrada · ACCIONES carece de importe y fecha objetivo o de hito para este hito",
-      "ayudas": [
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la documentación de la acción",
-          "url": "https://drive.google.com/file/d/1xto6a_U-Wl1DbXQ_hq86URfvQp3dJFoX/view"
-        },
-        {
-          "tipo": "enlace",
-          "texto": "Abrir la acción registrada",
-          "url": "https://docs.google.com/spreadsheets/d/13NA4Uf_G7u3LYA5YWw73EX0gjDtuepSeXFfZkt6k9Sk/edit#gid=987696539&range=A220:Z220"
-        },
-        {
-          "tipo": "nota",
-          "texto": "Abre los datos preparados y usa el siguiente paso de la acción."
-        }
-      ]
-    },
-    {
       "id": "oferta-36a351c386ac",
       "titulo": "Llamar para seguir la oferta 26017",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "2.549,00 € + IVA · 276 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
+      "mueve": "2.549,00 € + IVA · 277 días desde el envío sin respuesta comprobada · Seguimiento desde 07/03/2026",
       "plazo": "Plazo de aceptación 07/03/2026",
       "ayudas": [
         {
@@ -52,7 +29,7 @@
       "titulo": "Llamar para seguir la oferta 26020",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "1.959,00 € + IVA · 275 días desde el envío sin respuesta comprobada · Seguimiento desde 08/03/2026",
+      "mueve": "1.959,00 € + IVA · 276 días desde el envío sin respuesta comprobada · Seguimiento desde 08/03/2026",
       "plazo": "Plazo de aceptación 08/03/2026",
       "ayudas": [
         {
@@ -71,7 +48,7 @@
       "titulo": "Llamar para seguir la oferta 26069",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "1.290,00 € con IVA · 64 días desde el envío sin respuesta comprobada · Seguimiento desde 05/10/2026",
+      "mueve": "1.290,00 € con IVA · 65 días desde el envío sin respuesta comprobada · Seguimiento desde 05/10/2026",
       "plazo": "Plazo de aceptación 15/10/2026",
       "ayudas": [
         {
@@ -90,7 +67,7 @@
       "titulo": "Llamar para seguir la oferta 26004",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "301 días desde el envío sin respuesta comprobada · Seguimiento desde 10/02/2026",
+      "mueve": "302 días desde el envío sin respuesta comprobada · Seguimiento desde 10/02/2026",
       "plazo": "Plazo de aceptación 10/02/2026",
       "ayudas": [
         {
@@ -109,13 +86,32 @@
       "titulo": "Llamar para seguir la oferta 26006",
       "marca": "MF3",
       "minutos": 10,
-      "mueve": "288 días desde el envío sin respuesta comprobada · Seguimiento desde 23/02/2026",
+      "mueve": "289 días desde el envío sin respuesta comprobada · Seguimiento desde 23/02/2026",
       "plazo": "Plazo de aceptación 23/02/2026",
       "ayudas": [
         {
           "tipo": "enlace",
           "texto": "Abrir la fuente",
           "url": "https://drive.google.com/file/d/1T6PV16jh9mwQEhqWG2ycFcHIKBxjpFC4/view"
+        },
+        {
+          "tipo": "nota",
+          "texto": "Abre la oferta y confirma si la han revisado y qué les falta para decidir."
+        }
+      ]
+    },
+    {
+      "id": "oferta-0e9ecdb51956",
+      "titulo": "Llamar para seguir la oferta 26068",
+      "marca": "MF3",
+      "minutos": 10,
+      "mueve": "70 días desde el envío sin respuesta comprobada · Seguimiento desde 30/09/2026",
+      "plazo": "Plazo de aceptación 30/09/2026",
+      "ayudas": [
+        {
+          "tipo": "enlace",
+          "texto": "Abrir la fuente",
+          "url": "https://drive.google.com/file/d/1BNDaTMsia4GCDi3vBKH_a9VndMwuNZTu/view"
         },
         {
           "tipo": "nota",
@@ -145,7 +141,7 @@
   ],
   "luna": {
     "titulo": "Facturado este mes",
-    "actual": 0.0,
+    "actual": 21363.54,
     "meta": null,
     "unidad": "€"
   }
